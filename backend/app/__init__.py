@@ -1,0 +1,3 @@
+"""
+NivMantra Backend Application Package
+"""
