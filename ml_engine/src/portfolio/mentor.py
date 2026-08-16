@@ -25,7 +25,7 @@ class AITradingMentor:
     Evaluates trading history for emotional/behavioral flaws and delivers Groq AI mentorship insights.
     """
 
-    def __init__(self, api_key: Optional[str] = None, model: str = "llama-3.3-70b-versatile"):
+    def __init__(self, api_key: Optional[str] = None, model: str = "openai/gpt-oss-120b"):
         self.api_key = api_key or os.getenv("GROQ_API_KEY")
         self.model = model
         self.client = None
@@ -148,7 +148,9 @@ class AITradingMentor:
             ],
             temperature=0.2,
             max_tokens=400,
-            response_format={"type": "json_object"}
+            response_format={"type": "json_object"},
+            reasoning_effort="low",
+            include_reasoning=False
         )
 
         content = response.choices[0].message.content.strip()
